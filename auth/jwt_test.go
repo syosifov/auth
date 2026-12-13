@@ -42,6 +42,20 @@ func TestGenerateTokenAndValidateToken(t *testing.T) {
 	}
 }
 
+func TestJWTFunctionsRequireSecretKey(t *testing.T) {
+	t.Setenv(APP_SECRET, "")
+
+	if _, _, err := GenerateToken(M{"id": uint(1)}); err == nil {
+		t.Fatal("expected GenerateToken to fail when APP_SECRET is not set")
+	}
+	if _, err := GenerateRefreshToken(1); err == nil {
+		t.Fatal("expected GenerateRefreshToken to fail when APP_SECRET is not set")
+	}
+	if _, err := ParseToken("not-a-jwt"); err == nil {
+		t.Fatal("expected ParseToken to fail when APP_SECRET is not set")
+	}
+}
+
 func TestGenerateTokenInvalidExpEnv(t *testing.T) {
 	t.Setenv(APP_SECRET, "test-secret")
 	t.Setenv(EXP_TOKEN_MIN, "invalid")

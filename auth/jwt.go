@@ -14,6 +14,9 @@ import (
 
 func GenerateToken(m M) (string, int, error) {
 	secretKey := os.Getenv(APP_SECRET)
+	if secretKey == "" {
+		return "", 0, fmt.Errorf("%s is not set", APP_SECRET)
+	}
 	sMin := cmp.Or(os.Getenv(EXP_TOKEN_MIN), "60")
 	expMin, err := strconv.Atoi(sMin)
 	if err != nil {
@@ -37,6 +40,9 @@ func GenerateToken(m M) (string, int, error) {
 
 func GenerateRefreshToken(userId uint) (string, error) {
 	secretKey := os.Getenv(APP_SECRET)
+	if secretKey == "" {
+		return "", fmt.Errorf("%s is not set", APP_SECRET)
+	}
 	sMin := cmp.Or(os.Getenv(EXP_REF_TOKEN_MIN), "60")
 	expMin, err := strconv.Atoi(sMin)
 	if err != nil {
@@ -65,6 +71,9 @@ func ValidateToken(tokenString string) (jwt.MapClaims, error) {
 
 func ParseToken(tokenString string) (jwt.MapClaims, error) {
 	secretKey := os.Getenv(APP_SECRET)
+	if secretKey == "" {
+		return nil, fmt.Errorf("%s is not set", APP_SECRET)
+	}
 	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
 		return []byte(secretKey), nil
 	})

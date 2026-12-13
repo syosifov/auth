@@ -78,7 +78,7 @@ func main() {
     os.Setenv(auth.EXP_TOKEN_MIN, "30")
 
     token, exp, err := auth.GenerateToken(auth.M{
-        "id":   uint(42),
+        "id":   uint(42),   // required
         "role": "admin",
     })
     if err != nil {
